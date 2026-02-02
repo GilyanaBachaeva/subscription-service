@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class SubscriptionController {
 
-    private final SubscriptionService subscriptionService;
+    private final SubscriptionService subscriptionService; // внедрение через конструктор
 
-    @GetMapping("/{userLogin}")
-    public Subscription getSubscription(@PathVariable String userLogin) {
-        return subscriptionService.getSubscription(userLogin);
+    @GetMapping("/{keycloakLogin}")
+    public Subscription getSubscription(@PathVariable String keycloakLogin) {
+        return subscriptionService.getSubscription(keycloakLogin);
     }
 }

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Entity
 @Table(name = "subscriptions")
@@ -14,8 +15,11 @@ import java.time.LocalDateTime;
 public class Subscription {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id; // ← внутренний ID
+
     @Column(nullable = false, unique = true)
-    private String userLogin; // ← логин из Keycloak (preferred_username)
+    private String keycloakLogin;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

@@ -51,5 +51,6 @@ spring:
             pool:
               size: 2
 
-
-
+app:
+  scheduler:
+    subscription-check-interval-ms: 300000
